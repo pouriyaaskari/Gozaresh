@@ -19,7 +19,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -31,10 +31,13 @@ jobs:
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
 
-      - name: Create Capacitor project
+      - name: Prepare HTML
         run: |
           mkdir -p www
           cp index.html www/index.html
+
+      - name: Create Android Project
+        run: |
           npx cap init MyApp com.example.myapp --web-dir www
           npx cap add android
 
