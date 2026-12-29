@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>گزارش‌کار تحصیلی</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#758096;--line:#e6eaf1;--primary:#635bdb;--primary2:#5148c8;--green:#159b72;--red:#dc5b67;--shadow:0 12px 35px rgba(28,39,70,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.8}
+.wrap{max-width:780px;margin:0 auto;padding:22px 14px 50px}.hero{background:linear-gradient(130deg,#171d35,#35316f);color:white;border-radius:24px;padding:25px 22px;margin-bottom:18px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff20;border-radius:50%;left:-55px;top:-75px;box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff06}.eyebrow{font-size:12px;color:#c7c5ff}.hero h1{font-size:25px;margin:5px 0}.hero p{font-size:13px;color:#d4d7e8;margin:0}.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:19px;margin:14px 0;box-shadow:var(--shadow)}.section-head{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:16px}.num{width:28px;height:28px;border-radius:9px;background:#eeedff;color:var(--primary);display:grid;place-items:center;font-size:13px;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label,.label{font-size:12px;color:var(--muted);font-weight:bold}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fbfcff;color:var(--ink);font:inherit;font-size:14px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px #635bdb18}input[type=checkbox]{width:18px;height:18px;accent-color:var(--primary);padding:0}.subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.choice{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:9px 10px;font-size:13px;cursor:pointer;background:#fff}.choice:has(input:checked){border-color:#8c86ee;background:#f4f3ff;color:#4941bd}.study-row{border:1px solid var(--line);border-radius:15px;padding:14px;margin:12px 0;background:#fdfdff}.study-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.study-top strong{font-size:14px}.remove{border:0;background:#fff0f1;color:var(--red);border-radius:9px;padding:5px 10px;cursor:pointer;font:inherit;font-size:12px}.times{display:grid;grid-template-columns:1fr 1fr;gap:10px}.types{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.types .choice{padding:7px 10px}.test-box{margin-top:12px;padding:12px;background:#f7f8fc;border-radius:12px;display:none}.test-box.show{display:block}.test-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.test-grid input{text-align:center}.result{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px 12px;background:#eaf8f3;border-radius:11px;color:#087b59;font-size:13px}.percent{font-size:22px;font-weight:bold}.hint{font-size:11px;color:var(--muted);margin-top:8px}.btn{border:0;border-radius:12px;padding:12px 16px;font:inherit;font-size:14px;font-weight:bold;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn-primary{background:var(--primary);color:white}.btn-primary:hover{background:var(--primary2)}.btn-soft{background:#efefff;color:#5148c8}.btn-outline{background:#fff;border:1px solid var(--line);color:var(--ink)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions .wide{grid-column:1/-1}.telegram{background:#229ed9;color:#fff}.preview{white-space:pre-wrap;word-break:break-word;background:#f7f8fc;border:1px dashed #d9deea;border-radius:12px;padding:14px;font-size:13px;max-height:330px;overflow:auto;display:none}.preview.show{display:block}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#20283b;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;display:none;z-index:5;box-shadow:var(--shadow)}footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
+@media(max-width:520px){.wrap{padding:13px 10px 35px}.hero{padding:21px 17px}.hero h1{font-size:22px}.card{padding:15px}.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.test-grid{grid-template-columns:repeat(2,1fr)}}
+@media print{body{background:#fff}.wrap{max-width:none;padding:0}.hero{background:#fff;color:#111;border:1px solid #ddd}.hero p,.eyebrow{color:#555}.card{box-shadow:none;break-inside:avoid}.actions,.remove,#addStudy,footer{display:none!important}.preview{display:block!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">سامانه ثبت عملکرد روزانه</div>
+  <h1>گزارش‌کار تحصیلی</h1>
+  <p>گزارش مطالعه‌ات را ثبت کن و برای مشاورت در تلگرام بفرست.</p>
+</header>
+
+<form id="reportForm">
+<section class="card">
+  <h2 class="section-head"><span class="num">۱</span> مشخصات دانش‌آموز</h2>
+  <div class="grid">
+    <div class="field"><label for="student">نام و نام خانوادگی</label><input id="student" required placeholder="نام دانش‌آموز"></div>
+    <div class="field"><label for="grade">پایه تحصیلی</label><select id="grade" required><option value="">انتخاب پایه</option><option>دهم</option><option>یازدهم</option><option>دوازدهم</option><option>فارغ‌التحصیل</option><option>سایر</option></select></div>
+    <div class="field"><label for="reportDate">تاریخ گزارش</label><input id="reportDate" type="date" required></div>
+    <div class="field"><label for="reportDay">روز گزارش (اختیاری)</label><input id="reportDay" placeholder="مثلاً روز ۱۲ برنامه"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2 class="section-head"><span class="num">۲</span> انتخاب درس‌ها</h2>
+  <div class="subjects" id="subjects">
+    <label class="choice"><input type="checkbox" value="زیست‌شناسی"> زیست‌شناسی</label>
+    <label class="choice"><input type="checkbox" value="شیمی"> شیمی</label>
+    <label class="choice"><input type="checkbox" value="فیزیک"> فیزیک</label>
+    <label class="choice"><input type="checkbox" value="ریاضی"> ریاضی</label>
+    <label class="choice"><input type="checkbox" value="ادبیات فارسی"> ادبیات فارسی</label>
+    <label class="choice"><input type="checkbox" value="عربی"> عربی</label>
+    <label class="choice"><input type="checkbox" value="دینی"> دینی</label>
+    <label class="choice"><input type="checkbox" value="زبان انگلیسی"> زبان انگلیسی</label>
+    <label class="choice"><input type="checkbox" value="زمین‌شناسی"> زمین‌شناسی</label>
+    <label class="choice"><input type="checkbox" value="سایر"> سایر</label>
+  </div>
+  <div class="field" style="margin-top:12px"><label for="otherSubject">نام درس دیگر (در صورت انتخاب «سایر»)</label><input id="otherSubject" placeholder="نام درس"></div>
+</section>
+
+<section class="card">
+  <h2 class="section-head"><span class="num">۳</span> جزئیات بازه‌های مطالعه</h2>
+  <div id="studyList"></div>
+  <button type="button" class="btn btn-soft" id="addStudy">＋ افزودن بازه مطالعه</button>
+  <p class="hint">برای هر درس یا فعالیت، یک بازه جداگانه ثبت کن. می‌توانی چند بازه اضافه کنی.</p>
+</section>
+
+<section class="card">
+  <h2 class="section-head"><span class="num">۴</span> ارزیابی روزانه</h2>
+  <div class="grid">
+    <div class="field"><label for="focus">میزان تمرکز</label><select id="focus"><option value="">انتخاب کنید</option><option>عالی</option><option>خوب</option><option>متوسط</option><option>ضعیف</option></select></div>
+    <div class="field"><label for="mood">حال و انرژی</label><select id="mood"><option value="">انتخاب کنید</option><option>عالی</option><option>خوب</option><option>معمولی</option><option>خسته</option></select></div>
+  </div>
+  <div class="field" style="margin-top:12px"><label for="notes">توضیحات، اشکالات یا علت انجام‌نشدن برنامه</label><textarea id="notes" rows="3" placeholder="هر نکته‌ای که لازم است مشاور بداند..."></textarea></div>
+</section>
+
+<section class="card">
+  <h2 class="section-head"><span class="num">۵</span> ارسال گزارش برای مشاور</h2>
+  <div class="actions">
+    <button type="button" class="btn btn-primary wide" id="makeReport">ساخت گزارش نهایی</button>
+    <button type="button" class="btn telegram" id="sendTelegram">ارسال از طریق تلگرام</button>
+    <button type="button" class="btn btn-outline" id="copyReport">کپی متن گزارش</button>
+    <button type="button" class="btn btn-outline wide" id="printReport">چاپ / ذخیره PDF</button>
+  </div>
+  <p class="hint">با انتخاب «ارسال از طریق تلگرام»، تلگرام یا صفحه اشتراک‌گذاری باز می‌شود؛ سپس چت مشاور را انتخاب و پیام را ارسال کن.</p>
+  <div id="preview" class="preview" aria-live="polite"></div>
+</section>
+</form>
+<footer>گزارش‌کار تحصیلی · نسخه آفلاین</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date();
+$('reportDate').value=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+let studyCount=0, finalText='';
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+function addStudy(){
+  const id=++studyCount, div=document.createElement('div');
+  div.className='study-row';div.dataset.id=id;
+  div.innerHTML=`
+    <div class="study-top"><strong>بازه مطالعه ${id}</strong><button type="button" class="remove" aria-label="حذف بازه">حذف</button></div>
+    <div class="grid">
+      <div class="field"><label>درس / فعالیت</label><select class="study-subject"><option value="">انتخاب درس</option><option>زیست‌شناسی</option><option>شیمی</option><option>فیزیک</option><option>ریاضی</option><option>ادبیات فارسی</option><option>عربی</option><option>دینی</option><option>زبان انگلیسی</option><option>زمین‌شناسی</option><option>عمومی / سایر</option></select></div>
+      <div class="field"><label>مبحث مطالعه‌شده</label><input class="topic" placeholder="مثلاً فصل ۲، گفتار ۱"></div>
+    </div>
+    <div class="times" style="margin-top:10px">
+      <div class="field"><label>از ساعت</label><input type="time" class="start" value="08:00"></div>
+      <div class="field"><label>تا ساعت</label><input type="time" class="end" value="09:30"></div>
+    </div>
+    <div class="label" style="margin-top:12px">نوع مطالعه (امکان انتخاب چند مورد)</div>
+    <div class="types">
+      <label class="choice"><input type="checkbox" class="type" value="تست"> تست</label>
+      <label class="choice"><input type="checkbox" class="type" value="درسنامه"> درسنامه</label>
+      <label class="choice"><input type="checkbox" class="type" value="فیلم آموزشی"> فیلم آموزشی</label>
+    </div>
+    <div class="test-box">
+      <div class="label" style="margin-bottom:8px">آمار تست‌ها</div>
+      <div class="test-grid">
+        <div class="field"><label>کل تست</label><input type="number" min="0" step="1" class="total" placeholder="۰"></div>
+        <div class="field"><label>درست</label><input type="number" min="0" step="1" class="correct" placeholder="۰"></div>
+        <div class="field"><label>غلط</label><input type="number" min="0" step="1" class="wrong" placeholder="۰"></div>
+        <div class="field"><label>نزده</label><input type="number" min="0" step="1" class="blank" placeholder="۰"></div>
+      </div>
+      <div class="result"><span>درصد با نمره منفی (یک‌سوم)</span><strong class="percent">—</strong></div>
+      <div class="hint">درصد = (۳ × درست − غلط) ÷ (۳ × کل تست) × ۱۰۰</div>
+    </div>`;
+  $('studyList').appendChild(div);
+  div.querySelector('.remove').addEventListener('click',()=>{div.remove();renumber()});
+  div.querySelectorAll('.type').forEach(ch=>ch.addEventListener('change',()=>{
+    const box=div.querySelector('.test-box');
+    box.classList.toggle('show',!!div.querySelector('.type[value="تست"]').checked);
+    calculate(div);
+  }));
+  div.querySelectorAll('.total,.correct,.wrong,.blank').forEach(x=>x.addEventListener('input',()=>calculate(div)));
+}
+function renumber(){[...$('studyList').children].forEach((el,i)=>el.querySelector('strong').textContent=`بازه مطالعه ${i+1}`)}
+function calculate(div){
+ const vals=['total','correct','wrong','blank'].map(c=>Math.max(0,Number(div.querySelector('.'+c).value)||0));
+ const [t,c,w,b]=vals, out=div.querySelector('.percent');
+ if(!div.querySelector('.type[value="تست"]').checked){out.textContent='—';return null}
+ if(vals.some(v=>!Number.isInteger(v))||c+w+b!==t||t===0){out.textContent=t===0?'—':'بررسی تعدادها';return null}
+ const p=((3*c-w)/(3*t))*100;
+ out.textContent=p.toFixed(1)+'٪';return p;
+}
+$('addStudy').addEventListener('click',addStudy);
+addStudy();
+function buildReport(){
+ const name=$('student').value.trim(), grade=$('grade').value, date=$('reportDate').value;
+ if(!name||!grade||!date){toast('لطفاً نام، پایه و تاریخ گزارش را تکمیل کن.');return null}
+ const selected=[...$('subjects').querySelectorAll('input:checked')].map(x=>x.value);
+ if(selected.includes('سایر')&&$('otherSubject').value.trim())selected.push($('otherSubject').value.trim());
+ const rows=[...$('studyList').children];
+ if(!rows.length){toast('حداقل یک بازه مطالعه اضافه کن.');return null}
+ let lines=['📚 گزارش‌کار تحصیلی','━━━━━━━━━━━━━━━━','👤 نام: '+name,'🎓 پایه: '+grade,'📅 تاریخ: '+date];
+ if($('reportDay').value.trim())lines.push('🗓 '+$('reportDay').value.trim());
+ if(selected.length)lines.push('📖 درس‌های انتخاب‌شده: '+selected.join('، '));
+ lines.push('','⏱ جزئیات مطالعه:');
+ let totalMinutes=0, testSum=0;
+ for(let i=0;i<rows.length;i++){
+  const d=rows[i],subject=d.querySelector('.study-subject').value,topic=d.querySelector('.topic').value.trim();
+  const start=d.querySelector('.start').value,end=d.querySelector('.end').value;
+  const types=[...d.querySelectorAll('.type:checked')].map(x=>x.value);
+  if(!subject||!start||!end||!types.length){toast(`اطلاعات بازه ${i+1} را کامل کن.`);return null}
+  const mins=(new Date('1970-01-01T'+end)-new Date('1970-01-01T'+start))/60000;
+  if(mins<=0){toast(`ساعت پایان بازه ${i+1} باید بعد از ساعت شروع باشد.`);return null}
+  totalMinutes+=mins;
+  lines.push('',`${i+1}) ${subject}${topic?' — '+topic:''}`,`   ساعت: ${start} تا ${end} (${Math.floor(mins/60)} ساعت و ${mins%60} دقیقه)`,`   نوع مطالعه: ${types.join('، ')}`);
+  if(types.includes('تست')){
+   const t=Number(d.querySelector('.total').value),c=Number(d.querySelector('.correct').value),w=Number(d.querySelector('.wrong').value),b=Number(d.querySelector('.blank').value);
+   if([t,c,w,b].some(v=>d.querySelector('.'+({[t]:'total'}[v]||'total'))===null)){}
+   if([t,c,w,b].some(v=>!Number.isInteger(v)||v<0)||t<=0||c+w+b!==t){toast(`آمار تست‌های بازه ${i+1} صحیح نیست؛ درست، غلط و نزده باید جمعاً برابر کل تست باشند.`);return null}
+   const p=((3*c-w)/(3*t))*100;testSum+=t;
+   lines.push(`   تست: ${t} | درست: ${c} | غلط: ${w} | نزده: ${b}`,`   درصد با نمره منفی: ${p.toFixed(1)}٪`);
+  }
+ }
+ lines.push('','📊 جمع‌بندی:',`⏳ مجموع زمان مطالعه ثبت‌شده: ${Math.floor(totalMinutes/60)} ساعت و ${totalMinutes%60} دقیقه`);
+ if(testSum)lines.push(`📝 مجموع تست‌ها: ${testSum}`);
+ if($('focus').value)lines.push('🎯 تمرکز: '+$('focus').value);
+ if($('mood').value)lines.push('🌱 حال و انرژی: '+$('mood').value);
+ if($('notes').value.trim())lines.push('','💬 توضیحات:',$('notes').value.trim());
+ lines.push('','— ارسال‌شده از فرم گزارش‌کار');
+ finalText=lines.join('\n');$('preview').textContent=finalText;$('preview').classList.add('show');return finalText;
+}
+$('makeReport').addEventListener('click',()=>{if(buildReport())toast('گزارش آماده شد.')});
+$('copyReport').addEventListener('click',async()=>{const t=buildReport();if(!t)return;try{await navigator.clipboard.writeText(t);toast('گزارش کپی شد.')}catch(e){toast('کپی خودکار ممکن نیست؛ متن گزارش را انتخاب و کپی کن.')}});
+$('sendTelegram').addEventListener('click',()=>{const t=buildReport();if(!t)return;const url='https://t.me/share/url?url=&text='+encodeURIComponent(t);window.open(url,'_blank','noopener');});
+$('printReport').addEventListener('click',()=>{if(!buildReport())return;window.print()});
+</script>
+</body>
+</html>
